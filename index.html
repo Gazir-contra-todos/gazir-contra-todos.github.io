@@ -4,8 +4,8 @@
 <style>html,body{margin:0;height:100%;background:#0d0a14;color:#cfc6e6;font-family:system-ui,sans-serif}#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#ld b{font-size:22px;letter-spacing:.08em;color:#fff}#bar{width:220px;height:6px;border-radius:3px;background:#2a2238;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#b07cff;transition:width .2s}#err{color:#ff8a8a;max-width:320px;text-align:center;font-size:14px}</style>
 </head><body><div id="ld"><b>FREESTYLE BOSS</b><div id="bar"><i id="pg"></i></div><small id="err">Cargando el juego…</small></div>
 <script>
-/* El juego completo pesa ~19 MB: va partido en 6 trozos (g1.txt…g6.txt) que se juntan aquí. */
-(async function(){ const N=6, V='202612120927'; const out=new Array(N); let done=0;
+/* El juego completo pesa ~22 MB: va partido en 7 trozos (g1.txt…g7.txt) que se juntan aquí. */
+(async function(){ const N=7, V='202612131903'; const out=new Array(N); let done=0;
   try{ await Promise.all([...Array(N)].map(async (_,i)=>{ const r=await fetch('g'+(i+1)+'.txt?v='+V, {cache:'no-cache'}); if(!r.ok) throw new Error('No se pudo cargar la parte '+(i+1)); out[i]=await r.text(); done++; document.getElementById('pg').style.width=(done/N*100)+'%'; }));
     const html=out.join(''); document.open(); document.write(html); document.close(); }
   catch(e){ document.getElementById('err').textContent='Error al cargar: '+e.message+'. Recarga la página.'; } })();
